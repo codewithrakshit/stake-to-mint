@@ -11,10 +11,11 @@ import { Coins, TrendingUp, ArrowUpRight } from 'lucide-react';
 
 interface StakingCardProps {
   stakingContract: string;
+  flowTokenAddress: string;
   onStakeSuccess?: () => void;
 }
 
-export function StakingCard({ stakingContract, onStakeSuccess }: StakingCardProps) {
+export function StakingCard({ stakingContract, flowTokenAddress, onStakeSuccess }: StakingCardProps) {
   const { signer, isConnected } = useWallet();
   const [stakeAmount, setStakeAmount] = useState('');
   const [currentStake, setCurrentStake] = useState('0');
@@ -22,11 +23,17 @@ export function StakingCard({ stakingContract, onStakeSuccess }: StakingCardProp
   const [isLoading, setIsLoading] = useState(false);
 
   const STAKING_ABI = [
-    "function stake() external payable",
-    "function withdraw(uint256 amount) external",
+    "function stake(uint256 amount) external",
+    "function withdraw(uint256 amount) external", 
     "function stakes(address user) external view returns (uint256)",
     "function checkWhitelist(address user) external view returns (bool)",
     "function minStake() external view returns (uint256)"
+  ];
+
+  const FLOW_TOKEN_ABI = [
+    "function approve(address spender, uint256 amount) external returns (bool)",
+    "function allowance(address owner, address spender) external view returns (uint256)",
+    "function balanceOf(address account) external view returns (uint256)"
   ];
 
   const handleStake = async () => {
@@ -34,16 +41,28 @@ export function StakingCard({ stakingContract, onStakeSuccess }: StakingCardProp
 
     try {
       setIsLoading(true);
-      const contract = new ethers.Contract(stakingContract, STAKING_ABI, signer);
-      const tx = await contract.stake({ 
-        value: ethers.parseEther(stakeAmount) 
-      });
+      const flowContract = new ethers.Contract(flowTokenAddress, FLOW_TOKEN_ABI, signer);
+      const stakingContractInstance = new ethers.Contract(stakingContract, STAKING_ABI, signer);
       
+      const amount = ethers.parseEther(stakeAmount);
+      
+      // Check allowance
+      const userAddress = await signer.getAddress();
+      const allowance = await flowContract.allowance(userAddress, stakingContract);
+      
+      // Approve if needed
+      if (allowance < amount) {
+        const approveTx = await flowContract.approve(stakingContract, amount);
+        await approveTx.wait();
+      }
+      
+      // Stake tokens
+      const tx = await stakingContractInstance.stake(amount);
       await tx.wait();
       
       toast({
         title: "Staking Successful!",
-        description: `Successfully staked ${stakeAmount} ETH`,
+        description: `Successfully staked ${stakeAmount} FLOW`,
       });
       
       setStakeAmount('');
@@ -87,19 +106,19 @@ export function StakingCard({ stakingContract, onStakeSuccess }: StakingCardProp
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Coins className="w-5 h-5 text-primary" />
-          Stake ETH to Join Whitelist
+          Stake FLOW to Join Whitelist
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="space-y-2">
           <div className="flex justify-between text-sm">
             <span className="text-muted-foreground">Current Stake</span>
-            <span className="font-mono">{currentStake} ETH</span>
+            <span className="font-mono">{currentStake} FLOW</span>
           </div>
           <Progress value={progressValue} className="h-2" />
           <div className="flex justify-between text-xs text-muted-foreground">
-            <span>0 ETH</span>
-            <span>1 ETH (Required)</span>
+            <span>0 FLOW</span>
+            <span>1 FLOW (Required)</span>
           </div>
         </div>
 
@@ -111,7 +130,7 @@ export function StakingCard({ stakingContract, onStakeSuccess }: StakingCardProp
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="stakeAmount">Amount to Stake (ETH)</Label>
+          <Label htmlFor="stakeAmount">Amount to Stake (FLOW)</Label>
           <Input
             id="stakeAmount"
             type="number"
@@ -135,7 +154,7 @@ export function StakingCard({ stakingContract, onStakeSuccess }: StakingCardProp
           ) : (
             <>
               <TrendingUp className="w-4 h-4 mr-2" />
-              Stake ETH
+              Stake FLOW
               <ArrowUpRight className="w-4 h-4 ml-2" />
             </>
           )}

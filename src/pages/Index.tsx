@@ -14,11 +14,12 @@ const Index = () => {
   const { isConnected } = useWallet();
   const [stakingContract, setStakingContract] = useState('');
   const [nftContract, setNftContract] = useState('');
+  const [flowTokenAddress, setFlowTokenAddress] = useState('');
   const [contractsSet, setContractsSet] = useState(false);
   const [isWhitelisted, setIsWhitelisted] = useState(false);
 
   const handleSetContracts = () => {
-    if (stakingContract && nftContract) {
+    if (stakingContract && nftContract && flowTokenAddress) {
       setContractsSet(true);
     }
   };
@@ -55,7 +56,7 @@ const Index = () => {
               </h1>
               
               <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                Stake ETH to join the exclusive whitelist and mint premium NFTs on Flow EVM
+                Stake FLOW to join the exclusive whitelist and mint premium NFTs on Flow EVM
               </p>
             </div>
 
@@ -81,6 +82,17 @@ const Index = () => {
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div className="space-y-2">
+                      <Label htmlFor="flowTokenAddress">FLOW Token Address</Label>
+                      <Input
+                        id="flowTokenAddress"
+                        placeholder="0x..."
+                        value={flowTokenAddress}
+                        onChange={(e) => setFlowTokenAddress(e.target.value)}
+                        className="font-mono"
+                      />
+                    </div>
+                    
+                    <div className="space-y-2">
                       <Label htmlFor="stakingContract">Staking Contract Address</Label>
                       <Input
                         id="stakingContract"
@@ -104,7 +116,7 @@ const Index = () => {
                     
                     <Button
                       onClick={handleSetContracts}
-                      disabled={!stakingContract || !nftContract}
+                      disabled={!stakingContract || !nftContract || !flowTokenAddress}
                       className="w-full"
                       variant="flow"
                     >
@@ -134,6 +146,7 @@ const Index = () => {
             <div className="grid md:grid-cols-2 gap-8">
               <StakingCard
                 stakingContract={stakingContract}
+                flowTokenAddress={flowTokenAddress}
                 onStakeSuccess={() => setIsWhitelisted(true)}
               />
               
@@ -175,7 +188,7 @@ const Index = () => {
           
           <div className="text-center mt-6 pt-6 border-t border-primary/10">
             <p className="text-sm text-muted-foreground">
-              Built on Flow EVM • Stake ETH • Mint Exclusive NFTs
+              Built on Flow EVM • Stake FLOW • Mint Exclusive NFTs
             </p>
           </div>
         </div>

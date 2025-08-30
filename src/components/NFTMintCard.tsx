@@ -69,7 +69,7 @@ export function NFTMintCard({ nftContract, stakingContract, isWhitelisted }: NFT
             <div className="space-y-2">
               <h3 className="font-semibold">Whitelist Required</h3>
               <p className="text-sm text-muted-foreground">
-                Stake at least 1 ETH to unlock exclusive NFT minting
+                Stake at least 1 FLOW to unlock exclusive NFT minting
               </p>
             </div>
           </div>
