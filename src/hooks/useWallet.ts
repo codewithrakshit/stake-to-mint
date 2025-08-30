@@ -31,10 +31,10 @@ export function useWallet() {
       }
 
       const provider = new ethers.BrowserProvider(window.ethereum);
-      await provider.send("eth_requestAccounts", []);
+      const accounts = await provider.send("eth_requestAccounts", []);
       
       const signer = await provider.getSigner();
-      const address = await signer.getAddress();
+      const address = accounts[0];
       const network = await provider.getNetwork();
       
       setWalletState({
@@ -83,7 +83,7 @@ export function useWallet() {
           
           if (accounts.length > 0) {
             const signer = await provider.getSigner();
-            const address = await signer.getAddress();
+            const address = accounts[0].address;
             const network = await provider.getNetwork();
             
             setWalletState({

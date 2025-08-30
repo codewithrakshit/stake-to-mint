@@ -16,7 +16,7 @@ interface StakingCardProps {
 }
 
 export function StakingCard({ stakingContract, flowTokenAddress, onStakeSuccess }: StakingCardProps) {
-  const { signer, isConnected } = useWallet();
+  const { signer, isConnected, address } = useWallet();
   const [stakeAmount, setStakeAmount] = useState('');
   const [currentStake, setCurrentStake] = useState('0');
   const [isWhitelisted, setIsWhitelisted] = useState(false);
@@ -37,7 +37,7 @@ export function StakingCard({ stakingContract, flowTokenAddress, onStakeSuccess 
   ];
 
   const handleStake = async () => {
-    if (!signer || !stakeAmount) return;
+    if (!signer || !stakeAmount || !address) return;
 
     try {
       setIsLoading(true);
@@ -47,8 +47,7 @@ export function StakingCard({ stakingContract, flowTokenAddress, onStakeSuccess 
       const amount = ethers.parseEther(stakeAmount);
       
       // Check allowance
-      const userAddress = await signer.getAddress();
-      const allowance = await flowContract.allowance(userAddress, stakingContract);
+      const allowance = await flowContract.allowance(address, stakingContract);
       
       // Approve if needed
       if (allowance < amount) {
@@ -81,15 +80,14 @@ export function StakingCard({ stakingContract, flowTokenAddress, onStakeSuccess 
   };
 
   const checkStakeStatus = async () => {
-    if (!signer) return;
+    if (!signer || !address) return;
 
     try {
       const contract = new ethers.Contract(stakingContract, STAKING_ABI, signer);
-      const userAddress = await signer.getAddress();
       
       const [stake, whitelisted] = await Promise.all([
-        contract.stakes(userAddress),
-        contract.checkWhitelist(userAddress)
+        contract.stakes(address),
+        contract.checkWhitelist(address)
       ]);
       
       setCurrentStake(ethers.formatEther(stake));
