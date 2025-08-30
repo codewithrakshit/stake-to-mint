@@ -1,73 +1,123 @@
-# Welcome to your Lovable project
+# 🚀 Flow NFT Launchpad
 
-## Project info
+A beautiful, modern NFT launchpad built on Flow EVM that allows users to stake ETH to join an exclusive whitelist and mint premium NFTs.
 
-**URL**: https://lovable.dev/projects/18a6abd8-eb82-4fcc-974f-f6a58653a307
+![Flow NFT Launchpad](https://lovable.dev/opengraph-image-p98pqg.png)
 
-## How can I edit this code?
+## ✨ Features
 
-There are several ways of editing your application.
+- **🔒 Stake-to-Whitelist System**: Stake ETH to gain exclusive minting access
+- **💎 Exclusive NFT Minting**: Only whitelisted users can mint premium NFTs
+- **🌊 Flow EVM Integration**: Built for Flow blockchain ecosystem
+- **💳 MetaMask Integration**: Seamless wallet connection experience
+- **🎨 Beautiful UI**: Modern design with Flow-inspired gradients and glassmorphism
+- **⚡ Real-time Status**: Live updates for staking and whitelist status
 
-**Use Lovable**
+## 🛠 Technology Stack
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/18a6abd8-eb82-4fcc-974f-f6a58653a307) and start prompting.
+- **Frontend**: React + TypeScript + Vite
+- **Styling**: Tailwind CSS + shadcn/ui components
+- **Blockchain**: Ethers.js for smart contract interaction
+- **Design**: Custom design system with Flow branding
 
-Changes made via Lovable will be committed automatically to this repo.
+## 📋 Smart Contracts
 
-**Use your preferred IDE**
+### StakingWhitelist.sol
+Handles ETH staking and whitelist management:
+- Minimum stake: 1 ETH
+- Automatic whitelist addition when threshold met
+- Secure withdraw functionality
+- Whitelist removal when stake falls below threshold
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### LaunchpadNFT.sol
+ERC-721 contract with whitelist restrictions:
+- Only whitelisted addresses can mint
+- Customizable token URIs
+- Built-in security checks
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## 🚀 Quick Start
 
-Follow these steps:
+### Prerequisites
+- Node.js & npm installed
+- MetaMask browser extension
+- Smart contracts deployed on Flow EVM
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### Installation
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+1. **Clone and install**:
+   ```bash
+   git clone <your-repo-url>
+   cd flow-nft-launchpad
+   npm install
+   ```
 
-# Step 3: Install the necessary dependencies.
-npm i
+2. **Start development server**:
+   ```bash
+   npm run dev
+   ```
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+3. **Configure contracts**:
+   - Connect your wallet
+   - Enter your deployed contract addresses
+   - Start staking and minting!
 
-**Edit a file directly in GitHub**
+### Deploying Smart Contracts
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+1. **Deploy StakingWhitelist.sol** on Flow EVM using Remix
+2. **Deploy LaunchpadNFT.sol** with StakingWhitelist address as constructor parameter
+3. **Configure the frontend** with your contract addresses
 
-**Use GitHub Codespaces**
+## 💡 How It Works
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+1. **Connect Wallet**: Users connect MetaMask to the dApp
+2. **Enter Contracts**: Configure deployed contract addresses  
+3. **Stake ETH**: Stake minimum 1 ETH to join whitelist
+4. **Mint NFTs**: Whitelisted users can mint exclusive NFTs
+5. **Manage Stakes**: Withdraw stakes (removes whitelist status)
 
-## What technologies are used for this project?
+## 🎨 Design System
 
-This project is built with:
+The project uses a comprehensive design system with:
+- **Flow-inspired color palette**: Purple to blue gradients
+- **Glassmorphism effects**: Subtle transparency and blur
+- **Semantic tokens**: Consistent theming throughout
+- **Responsive design**: Mobile-first approach
+- **Smooth animations**: Engaging user interactions
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## 🔐 Security Features
 
-## How can I deploy this project?
+- **Secure staking contracts** with tested withdrawal mechanisms
+- **Whitelist verification** before NFT minting
+- **Protected minting** - only whitelisted addresses can mint
+- **Transaction validation** with proper error handling
 
-Simply open [Lovable](https://lovable.dev/projects/18a6abd8-eb82-4fcc-974f-f6a58653a307) and click on Share -> Publish.
+## 🌐 Deployment
 
-## Can I connect a custom domain to my Lovable project?
+Deploy easily using the built-in Lovable deployment:
 
-Yes, you can!
+1. Open your [Lovable Project](https://lovable.dev/projects/18a6abd8-eb82-4fcc-974f-f6a58653a307)
+2. Click **Share → Publish**
+3. Your launchpad is live!
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## 📖 Contract Interaction
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+The frontend provides intuitive interfaces for:
+- **Staking ETH** and viewing current stake
+- **Checking whitelist status** in real-time
+- **Minting NFTs** with custom metadata URIs
+- **Withdrawing stakes** when needed
+
+## 🎯 Key Benefits
+
+- **Exclusive Access**: Create scarcity through staking requirements
+- **Community Building**: Stakeholders become invested community members  
+- **Fair Distribution**: Prevent bot attacks through stake requirements
+- **Flexible NFTs**: Support for any metadata URI format
+
+## 🤝 Contributing
+
+Built with ❤️ on Flow EVM. Feel free to contribute improvements!
+
+---
+
+**Ready to launch your own NFT collection with exclusive staking mechanics? Deploy the contracts and start building your community!** 🚀
